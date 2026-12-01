@@ -1,17 +1,23 @@
 import java.io.FileInputStream
 import java.util.*
+import com.android.build.api.dsl.LibraryExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.library")
     id("kotlin-android")
     id("org.jetbrains.kotlin.android")
     id("kotlin-parcelize")
-    kotlin("kapt")
+    id("com.google.devtools.ksp")
 }
 
-android {
+extensions.configure<LibraryExtension> {
     namespace = "com.example.news.data"
     compileSdk =  Config.Sdk.target
+
+    buildFeatures {
+        buildConfig = true
+    }
 
     defaultConfig {
         minSdk = Config.Sdk.min
@@ -55,13 +61,15 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
+    ksp {
+        arg("room.schemaLocation", "$projectDir/schemas")
+        arg("room.incremental", "true")
     }
+}
 
-    kapt {
-        correctErrorTypes = true
-        useBuildCache = false
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
@@ -88,9 +96,8 @@ dependencies {
 
     // Room
     api(Room.runtime)
-    annotationProcessor(Room.compiler)
-    // To use Kotlin annotation processing tool (kapt)
-    kapt(Room.compiler)
+    ksp(Room.compiler)
+
     // optional - Kotlin Extensions and Coroutines support for Room
     implementation(Room.ktx)
 

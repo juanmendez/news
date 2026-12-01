@@ -39,11 +39,11 @@ class Repository2Impl(
     override suspend fun getArticles(
         query: String,
         page: Int
-    ): Flow<Resource<List<com.example.news.data.Article>>> {
+    ): Flow<Resource<List<Article>>> {
         return object :
-            NetworkBoundResource2<List<com.example.news.data.Article>, ArticlesResponse>() {
+            NetworkBoundResource2<List<Article>, ArticlesResponse>() {
 
-            override fun shouldFetchFromNetwork(data: List<com.example.news.data.Article>?): Boolean {
+            override fun shouldFetchFromNetwork(data: List<Article>?): Boolean {
                 // we always want the latest articles
                 return true
             }
@@ -70,7 +70,7 @@ class Repository2Impl(
                 }
             }
 
-            override fun loadFromCache(): Flow<List<com.example.news.data.Article>> {
+            override fun loadFromCache(): Flow<List<Article>> {
                 return flow {
                     // always emit ALL articles from cache
                     emit(cacheService.getArticles(query))
@@ -82,11 +82,11 @@ class Repository2Impl(
 
     @FlowPreview
     @ExperimentalCoroutinesApi
-    override suspend fun getTopHeadlines(page: Int): Flow<Resource<List<com.example.news.data.Article>>> {
+    override suspend fun getTopHeadlines(page: Int): Flow<Resource<List<Article>>> {
         return object :
-            NetworkBoundResource2<List<com.example.news.data.Article>, ArticlesResponse>() {
+            NetworkBoundResource2<List<Article>, ArticlesResponse>() {
 
-            override fun shouldFetchFromNetwork(data: List<com.example.news.data.Article>?): Boolean {
+            override fun shouldFetchFromNetwork(data: List<Article>?): Boolean {
                 // we always want the latest articles
                 return true
             }
@@ -110,7 +110,7 @@ class Repository2Impl(
                 }
             }
 
-            override fun loadFromCache(): Flow<List<com.example.news.data.Article>> {
+            override fun loadFromCache(): Flow<List<Article>> {
                 return flow {
                     emit(cacheService.getArticles(TOP_HEADLINES))
                 }

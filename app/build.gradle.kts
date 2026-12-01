@@ -1,11 +1,14 @@
+import com.android.build.api.dsl.ApplicationExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
     id("kotlin-parcelize")
-    kotlin("kapt")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
-android {
+extensions.configure<ApplicationExtension> {
     compileSdk = Config.Sdk.compiled
     buildToolsVersion = "30.0.3"
 
@@ -40,23 +43,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.4.6"
-    }
-
     sourceSets {
         getByName("test") {
             resources.srcDirs("src/test/res")
         }
-    }
-
-    kapt {
-        correctErrorTypes = true
-        useBuildCache = false
     }
 
     packaging {
@@ -67,6 +57,12 @@ android {
         }
     }
     namespace = "com.example.news"
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
 }
 
 dependencies {
@@ -101,7 +97,6 @@ dependencies {
 
     // Glide
     implementation(Glide.core)
-    kapt(Glide.compiler)
 
     // Retrofit
     implementation(Retrofit.core)

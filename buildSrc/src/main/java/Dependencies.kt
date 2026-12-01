@@ -12,9 +12,9 @@ object Config {
     }
 
     object Sdk {
-        const val compiled = 33
-        const val min = 28
-        const val target = 33
+        const val compiled = 37
+        const val min = 33
+        const val target = 37
     }
 }
 
@@ -38,7 +38,7 @@ object Version {
 
     const val glide = "4.12.0"
     const val lifecycle = "2.4.0"
-    const val kotlin = "1.8.20"
+    const val kotlin = "2.2.10"
     const val okHttp = "4.9.0"
     const val recyclerView = "1.2.1"
     const val retrofit = "2.9.0"
